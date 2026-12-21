@@ -75,6 +75,8 @@ h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;line-height:1.1}
 .btn svg{width:15px;height:15px}
 .icon{width:44px;height:44px;border-radius:11px}
 .waypoint .media{background:#0e1220}
+.portfolio .media{min-height:340px}
+.portfolio .media img{object-position:50% 40%}
 
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)} footer a:hover{color:var(--ink)}
@@ -142,17 +144,15 @@ footer a{color:var(--muted)} footer a:hover{color:var(--ink)}
       </div>
     </article>
 
-    <article class="card portfolio" style="grid-column:span 12">
-      <div class="body" style="flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap">
-        <img src="img/portfolio.webp" alt="Blue mountain ridges with yellow wildflowers" class="pf" width="560" height="630" loading="lazy" style="width:min(220px,100%);aspect-ratio:1;object-fit:cover;border-radius:16px">
-        <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:12px">
-          <div class="meta"><span class="tag live">Live</span><span class="tag">Photography</span></div>
-          <h2>Portfolio</h2>
-          <p>A quiet, photo-first gallery of my photography: mountains, fireworks and everything between.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://petelarper.github.io/portfolio/">View photos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a class="btn" href="https://github.com/petelarper/portfolio">Code</a>
-          </div>
+    <article class="card feature portfolio">
+      <div class="media"><img src="img/portfolio.webp" alt="Blue mountain ridges with yellow wildflowers" width="560" height="630" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="tag live">Live</span><span class="tag">Photography</span></div>
+        <h2>Portfolio</h2>
+        <p>A quiet, photo-first gallery of my photography: mountains, fireworks and everything between.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://petelarper.github.io/portfolio/">View photos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/portfolio">Code</a>
         </div>
       </div>
     </article>
