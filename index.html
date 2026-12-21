@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grayson · Projects</title>
+<meta name="description" content="Things Grayson builds: a 3D koi pond, a falling-sand sandbox, an iPhone location simulator for macOS, and a photography portfolio.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="Grayson · Projects">
+<meta property="og:description" content="A 3D koi pond, a falling-sand sandbox, an iPhone location simulator and a photography portfolio.">
+<meta property="og:image" content="https://petelarper.github.io/img/koi-pond.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a59'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/koi-pond.webp">
+<style>
+:root{
+  --bg:#07080c; --ink:#f3f1ec; --muted:#9a9ba6; --faint:#5d5f6b;
+  --line:rgba(255,255,255,.08); --card:rgba(255,255,255,.035);
+  --warm:#ff7a59; --violet:#8b5cf6; --teal:#2dd4bf;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark}
+body{font:16px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* backdrop: drifting light + grain */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;will-change:transform}
+.o1{width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle,var(--warm),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.o2{width:46vmax;height:46vmax;right:-16vmax;top:8vh;background:radial-gradient(circle,var(--violet),transparent 65%);animation:drift2 31s ease-in-out infinite alternate}
+.o3{width:40vmax;height:40vmax;left:25vw;bottom:-28vmax;background:radial-gradient(circle,var(--teal),transparent 65%);opacity:.22;animation:drift1 37s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(8vmax,6vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-7vmax,10vmax) scale(.9)}}
+.grain{position:absolute;inset:-50%;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+
+header{padding:clamp(72px,14vh,150px) 0 clamp(40px,7vh,72px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+h1{font-size:clamp(44px,8.4vw,104px);line-height:.96;letter-spacing:-.045em;font-weight:700;margin:22px 0 24px}
+h1 .grad{background:linear-gradient(100deg,var(--warm) 0%,#ffb86b 30%,var(--violet) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:560px;font-size:clamp(17px,1.6vw,20px);color:var(--muted)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding-bottom:40px}
+.card{position:relative;grid-column:span 6;display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;isolation:isolate;
+  transform:translateY(24px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,border-color .3s}
+.card.in{transform:none;opacity:1}
+.card:hover{border-color:rgba(255,255,255,.18)}
+.card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 45%)}
+.card:hover::after{opacity:1}
+.card.feature{grid-column:span 12;display:grid;grid-template-columns:1.55fr 1fr}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0d0e14}
+.feature .media{aspect-ratio:auto;min-height:420px}
+.media img,.media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media img{transform:scale(1.045)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,8,12,.55))}
+.feature .media::after{background:linear-gradient(90deg,transparent 60%,rgba(7,8,12,.35))}
+.body{display:flex;flex-direction:column;gap:12px;padding:26px 26px 24px;flex:1}
+.feature .body{padding:clamp(28px,4vw,48px);justify-content:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;letter-spacing:.02em;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.live{color:#7ff0dc;border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.08)}
+h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;line-height:1.1}
+.feature h2{font-size:clamp(32px,3.6vw,48px)}
+.body p{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.btn{position:relative;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:background .2s,transform .2s,border-color .2s}
+.btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:#0b0c10;border-color:transparent}
+.btn.primary:hover{background:#fff}
+.btn svg{width:15px;height:15px}
+.icon{width:44px;height:44px;border-radius:11px}
+.waypoint .media{background:#0e1220}
+
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)} footer a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  .card,.card.feature{grid-column:span 12}
+  .card.feature{grid-template-columns:1fr}
+  .feature .media{min-height:0;aspect-ratio:16/10}
+  .feature .media::after{background:linear-gradient(180deg,transparent 55%,rgba(7,8,12,.55))}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb,.dot{animation:none}
+  .card{transform:none;opacity:1;transition:none}
+  .card:hover .media img{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow"><span class="dot"></span>petelarper on GitHub</span>
+    <h1>Hi, I'm Grayson.<br><span class="grad">I build things.</span></h1>
+    <p class="lede">Shaders, physics toys, Mac tools and photographs. Everything here is open source, and most of it runs right in your browser.</p>
+  </header>
+
+  <main class="grid">
+    <article class="card feature">
+      <div class="media"><img src="img/koi-pond.webp" alt="A 3D Japanese garden with a koi pond, maple and cherry trees" width="1080" height="608"></div>
+      <div class="body">
+        <div class="meta"><span class="tag live">Live</span><span class="tag">WebGL2</span><span class="tag">GLSL</span></div>
+        <h2>Koi pond</h2>
+        <p>A real-time 3D Japanese garden built from scratch with custom shaders. Rippling water with refraction and caustics, koi that grow when you feed them, and a full day-to-night cycle.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://petelarper.github.io/koi-pond/">Open the pond <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/koi-pond">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card mash">
+      <div class="media"><canvas id="sand" aria-label="Falling sand animation"></canvas></div>
+      <div class="body">
+        <div class="meta"><span class="tag live">Live</span><span class="tag">TypeScript</span><span class="tag">Touch friendly</span></div>
+        <h2>mash</h2>
+        <p>A falling-sand physics sandbox. Mix 20+ elements like lava, acid, plasma and liquid nitrogen, and discover the reactions between them.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://petelarper.github.io/mash/">Play <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/mash">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card waypoint">
+      <div class="media"><img src="img/waypoint.webp" alt="Waypoint app routing a simulated iPhone location across a city map" width="1200" height="774" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">macOS</span><span class="tag">Swift</span><span class="tag">Python</span></div>
+        <h2>Waypoint</h2>
+        <p>Put your iPhone anywhere on the map. A free location simulator for Apple silicon Macs, with teleporting, routes along real roads and walking or driving speeds.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/petelarper/Waypoint#install">Install <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v8M4 8l4 4 4-4M3 14h10"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/Waypoint">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card portfolio" style="grid-column:span 12">
+      <div class="body" style="flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap">
+        <img src="img/portfolio.webp" alt="Blue mountain ridges with yellow wildflowers" class="pf" width="560" height="630" loading="lazy" style="width:min(220px,100%);aspect-ratio:1;object-fit:cover;border-radius:16px">
+        <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:12px">
+          <div class="meta"><span class="tag live">Live</span><span class="tag">Photography</span></div>
+          <h2>Portfolio</h2>
+          <p>A quiet, photo-first gallery of my photography: mountains, fireworks and everything between.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://petelarper.github.io/portfolio/">View photos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a class="btn" href="https://github.com/petelarper/portfolio">Code</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© <span id="yr"></span> Grayson</span>
+    <a href="https://github.com/petelarper">github.com/petelarper</a>
+  </footer>
+</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// reveal + pointer spotlight
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.card').forEach((c,i)=>{
+  c.style.transitionDelay=(i%2)*90+'ms'; io.observe(c);
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+});
+
+// tiny falling-sand sim for the mash card
+(()=>{
+  const cv=document.getElementById('sand'),ctx=cv.getContext('2d');
+  const W=160,H=100,S=1,E=0,SAND=1,WATER=2,LAVA=3,STONE=4,WALL=5;
+  cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;cv.style.imageRendering='pixelated';
+  let g=new Uint8Array(W*H),shade=new Uint8Array(W*H);
+  const img=ctx.createImageData(W,H),px=new Uint32Array(img.data.buffer);
+  const col={0:[13,14,20],1:[229,192,123],2:[70,140,230],3:[255,107,53],4:[110,110,122],5:[40,42,54]};
+  const at=(x,y)=>x<0||x>=W||y<0||y>=H?WALL:g[y*W+x];
+  const set=(x,y,v)=>{g[y*W+x]=v;shade[y*W+x]=Math.random()*40|0};
+  // ledges
+  for(let x=20;x<70;x++)set(x,62,WALL);
+  for(let x=95;x<145;x++)set(x,45,WALL);
+  for(let x=0;x<W;x++)set(x,H-1,WALL);
+  let t=0;
+  function spawn(){
+    const s=Math.sin(t*.02);
+    for(let i=0;i<3;i++){
+      const x=(44+s*18+Math.random()*6)|0; if(!at(x,0))set(x,0,SAND);
+      const w=(120+Math.cos(t*.017)*16+Math.random()*6)|0; if(!at(w,0))set(w,0,WATER);
+    }
+    if(t%3==0){const l=(80+Math.random()*4)|0;if(!at(l,0))set(l,0,LAVA)}
+    if(t%900==0&&t)for(let i=0;i<W*(H-1);i++)if(g[i]!==WALL)g[i]=E;
+  }
+  function swap(a,b){const v=g[a];g[a]=g[b];g[b]=v;const s=shade[a];shade[a]=shade[b];shade[b]=s}
+  function step(){
+    spawn();
+    for(let y=H-2;y>=0;y--){
+      const dir=(y+t)&1?1:-1;
+      for(let k=0;k<W;k++){
+        const x=dir>0?k:W-1-k,i=y*W+x,v=g[i];
+        if(v===E||v===WALL||v===STONE)continue;
+        const d=Math.random()<.5?1:-1;
+        if(v===LAVA||v===WATER){
+          // reactions: lava + water -> stone
+          const o=v===LAVA?WATER:LAVA;
+          for(const[dx,dy]of[[0,1],[1,0],[-1,0],[0,-1]])if(at(x+dx,y+dy)===o){set(x,y,STONE);const j=(y+dy)*W+x+dx;g[j]=E;break}
+          if(g[i]!==v)continue;
+        }
+        if(at(x,y+1)===E||(v===SAND&&at(x,y+1)===WATER)){swap(i,i+W);continue}
+        if(at(x+d,y+1)===E){swap(i,i+W+d);continue}
+        if(at(x-d,y+1)===E){swap(i,i+W-d);continue}
+        if((v===WATER||(v===LAVA&&Math.random()<.4))){
+          if(at(x+d,y)===E)swap(i,i+d);else if(at(x-d,y)===E)swap(i,i-d);
+        }
+      }
+    }
+    t++;
+  }
+  function draw(){
+    for(let i=0;i<W*H;i++){
+      const c=col[g[i]],s=g[i]?shade[i]-20:0,glow=g[i]===LAVA?(Math.random()*30|0):0;
+      px[i]=255<<24|Math.min(255,Math.max(0,c[2]+s))<<16|Math.min(255,Math.max(0,c[1]+s+glow*.6))<<8|Math.min(255,Math.max(0,c[0]+s+glow));
+    }
+    ctx.putImageData(img,0,0);
+  }
+  let vis=false,raf=0;
+  function loop(){step();step();draw();raf=vis?requestAnimationFrame(loop):0}
+  if(reduce){for(let i=0;i<600;i++)step();draw();return}
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
+  for(let i=0;i<220;i++)step();draw();
+})();
+</script>
+</body>
+</html>
