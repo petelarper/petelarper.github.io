@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grayson · Projects</title>
-<meta name="description" content="Things Grayson builds: a 3D koi pond, a falling-sand sandbox, an iPhone location simulator for macOS, and a photography portfolio.">
+<meta name="description" content="Things Grayson builds: a 3D koi pond, a falling-sand sandbox, an iPhone location simulator for macOS with an iPhone companion, and a photography portfolio.">
 <meta name="theme-color" content="#07080c">
 <meta property="og:title" content="Grayson · Projects">
 <meta property="og:description" content="A 3D koi pond, a falling-sand sandbox, an iPhone location simulator and a photography portfolio.">
@@ -46,7 +46,7 @@ h1 .grad{background:linear-gradient(100deg,var(--warm) 0%,#ffb86b 30%,var(--viol
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding-bottom:40px}
 .card{position:relative;grid-column:span 6;display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;isolation:isolate;
   transition:border-color .3s;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.32s}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
 .card:hover{border-color:rgba(255,255,255,.18)}
 .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
@@ -118,7 +118,31 @@ footer a{color:var(--muted)} footer a:hover{color:var(--ink)}
       </div>
     </article>
 
-    <article class="card mash">
+    <article class="card waypoint">
+      <div class="media"><img src="img/waypoint.webp" alt="Waypoint app routing a simulated iPhone location across a city map" width="1200" height="774" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">macOS</span><span class="tag">Swift</span><span class="tag">Python</span></div>
+        <h2>Waypoint</h2>
+        <p>Put your iPhone anywhere on the map. A free location simulator for Apple silicon Macs, with teleporting, routes along real roads and walking or driving speeds.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://petelarper.github.io/waypoint/">Get Waypoint <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/Waypoint">Code</a>
+        </div>
+      </div>
+    </article>
+    <article class="card waypoint go">
+      <div class="media"><img src="img/waypoint-go.webp" alt="Waypoint Go on iPhone: a map with a pink location dot, a route and the setup checklist" width="1200" height="750" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">iOS</span><span class="tag">SwiftUI</span><span class="tag">Rust</span></div>
+        <h2>Waypoint Go</h2>
+        <p>The iPhone companion. Change your location right from the phone with no Mac nearby: teleport, follow routes and renew it every week without plugging in.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://petelarper.github.io/waypoint/#iphone">Set it up <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/Waypoint/tree/main/ios">Code</a>
+        </div>
+      </div>
+    </article>
+    <article class="card feature mash">
       <div class="media"><canvas id="sand" aria-label="Falling sand animation"></canvas></div>
       <div class="body">
         <div class="meta"><span class="tag live">Live</span><span class="tag">TypeScript</span><span class="tag">Touch friendly</span></div>
@@ -127,19 +151,6 @@ footer a{color:var(--muted)} footer a:hover{color:var(--ink)}
         <div class="actions">
           <a class="btn primary" href="https://petelarper.github.io/mash/">Play <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
           <a class="btn" href="https://github.com/petelarper/mash">Code</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card waypoint">
-      <div class="media"><img src="img/waypoint.webp" alt="Waypoint app routing a simulated iPhone location across a city map" width="1200" height="774" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="tag">macOS</span><span class="tag">Swift</span><span class="tag">Python</span></div>
-        <h2>Waypoint</h2>
-        <p>Put your iPhone anywhere on the map. A free location simulator for Apple silicon Macs, with teleporting, routes along real roads and walking or driving speeds.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/petelarper/Waypoint#install">Install <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v8M4 8l4 4 4-4M3 14h10"/></svg></a>
-          <a class="btn" href="https://github.com/petelarper/Waypoint">Code</a>
         </div>
       </div>
     </article>
