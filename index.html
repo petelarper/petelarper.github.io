@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grayson · Projects</title>
-<meta name="description" content="Things Grayson builds: a 3D koi pond, a falling-sand sandbox, an iPhone location simulator for macOS with an iPhone companion, and a photography portfolio.">
+<meta name="description" content="Things Grayson builds: a 3D koi pond, a golden hour simulator for photographers, a falling-sand sandbox, an iPhone location simulator for macOS with an iPhone companion, and a photography portfolio.">
 <meta name="theme-color" content="#07080c">
 <meta property="og:title" content="Grayson · Projects">
-<meta property="og:description" content="A 3D koi pond, a falling-sand sandbox, an iPhone location simulator and a photography portfolio.">
+<meta property="og:description" content="A 3D koi pond, a golden hour simulator, a falling-sand sandbox, an iPhone location simulator and a photography portfolio.">
 <meta property="og:image" content="https://petelarper.github.io/img/koi-pond.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a59'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/koi-pond.webp">
@@ -46,7 +46,7 @@ h1 .grad{background:linear-gradient(100deg,var(--warm) 0%,#ffb86b 30%,var(--viol
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding-bottom:40px}
 .card{position:relative;grid-column:span 6;display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;isolation:isolate;
   transition:border-color .3s;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.32s}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.32s}.card:nth-child(6){animation-delay:.4s}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
 .card:hover{border-color:rgba(255,255,255,.18)}
 .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
@@ -114,6 +114,19 @@ footer a{color:var(--muted)} footer a:hover{color:var(--ink)}
         <div class="actions">
           <a class="btn primary" href="https://petelarper.github.io/koi-pond/">Open the pond <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
           <a class="btn" href="https://github.com/petelarper/koi-pond">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feature">
+      <div class="media"><img src="img/first-light.webp" alt="The Golden Gate Bridge at golden hour with San Francisco across the bay" width="1200" height="630" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="tag live">Live</span><span class="tag">WebGL2</span><span class="tag">JavaScript</span></div>
+        <h2>First Light</h2>
+        <p>A 3D golden hour simulator for scouting photos. Stand at a real viewpoint, drag the sun through any day of the year, and see where the light, shadow and haze fall before you go.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://petelarper.github.io/first-light/">Chase the light <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="btn" href="https://github.com/petelarper/first-light">Code</a>
         </div>
       </div>
     </article>
