@@ -5,51 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Waypoint · Put your iPhone anywhere on the map</title>
 <meta name="description" content="Waypoint is a free location simulator for Apple silicon Macs. Waypoint Go is its iPhone companion that changes your location with no Mac nearby.">
-<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1018" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Waypoint">
 <meta property="og:description" content="Put your iPhone anywhere on the map. A free location simulator for macOS, with an iPhone companion.">
 <meta property="og:image" content="https://petelarper.github.io/waypoint/img/mac-light.webp">
 <link rel="icon" href="img/icon.webp">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
-:root{
-  --ink:#101828; --soft:#667085; --faint:#98a2b3;
-  --bg:#eef1f6; --glass:rgba(255,255,255,.72); --fill:rgba(16,24,40,.055); --fill2:rgba(16,24,40,.1);
-  --line:rgba(16,24,40,.09); --mark:#d11f7f; --mark-soft:rgba(209,31,127,.1); --ok:#12a150;
-  --shadow:0 12px 40px rgba(16,24,40,.12),0 2px 8px rgba(16,24,40,.06);
-  --code:#0f1420; --code-ink:#e6e9ef;
+:root{ /* road paint, as in the app: --mark is a fill, --mark-ink is the accent as text */
+  --ink:#171716; --soft:#62615c; --faint:#74736d;
+  --bg:#f3f3f1; --glass:#fff; --fill:rgba(23,23,22,.055); --fill2:rgba(23,23,22,.11);
+  --line:rgba(23,23,22,.1); --mark:#ffd21a; --on-mark:#141413; --mark-ink:#765b00; --mark-soft:#ffd21a; --ok:#16a34a;
+  --shadow:0 8px 24px rgba(0,0,0,.07);
+  --code:#1c1c1b; --code-ink:#f1f0ec;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --ink:#f2f4f7; --soft:#98a2b3; --faint:#667085;
-    --bg:#0c1018; --glass:rgba(22,27,37,.7); --fill:rgba(255,255,255,.07); --fill2:rgba(255,255,255,.13);
-    --line:rgba(255,255,255,.1); --mark:#ff4fa8; --mark-soft:rgba(255,79,168,.12); --ok:#47cd89;
-    --shadow:0 16px 50px rgba(0,0,0,.45);
-    --code:#070a10;
+    --ink:#f1f0ec; --soft:#a1a09b; --faint:#8b8a85;
+    --bg:#0e0e0d; --glass:#181817; --fill:rgba(241,240,236,.065); --fill2:rgba(241,240,236,.13);
+    --line:rgba(241,240,236,.09); --mark-ink:#ffd21a; --ok:#4cc38a;
+    --shadow:none;
+    --code:#060606;
   }
 }
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color-scheme:light dark;scroll-behavior:smooth;scroll-padding-top:80px}
 body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--mark);text-decoration:none}
+a{color:var(--mark-ink);text-decoration:none}
 a:hover{text-decoration:underline}
 img{display:block;max-width:100%;height:auto}
 code,kbd{font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace}
 p code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:.86em}
 b,strong{font-weight:620}
 
-/* backdrop: a faint street grid with soft colour, like the map under the app */
-.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.sky::before{content:"";position:absolute;inset:0;opacity:.55;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
-.o1{width:46vmax;height:46vmax;left:-12vmax;top:-16vmax;background:radial-gradient(circle,var(--mark),transparent 65%)}
-.o2{width:40vmax;height:40vmax;right:-14vmax;top:30vh;background:radial-gradient(circle,#4f7cff,transparent 65%);opacity:.22}
-
-.glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
-  -webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6)}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow)}
 .wrap{width:min(1080px,100% - 32px);margin:0 auto}
 
 /* top bar */
@@ -65,14 +55,14 @@ nav.top .links a:hover{color:var(--ink);background:var(--fill);text-decoration:n
 .hero{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;padding:clamp(56px,10vh,110px) 0 36px}
 .hero .icon{width:96px;height:96px;border-radius:22px;box-shadow:var(--shadow)}
 .pill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:12px;color:var(--soft);padding:4px 11px;border-radius:99px;background:var(--fill)}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
 h1{font-size:clamp(44px,7.4vw,84px);line-height:1;letter-spacing:-.045em;font-weight:720;margin:16px 0 14px}
 .lede{max-width:600px;font-size:clamp(17px,1.7vw,20px);color:var(--soft)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:13px;font-size:15px;font-weight:620;color:var(--ink);background:var(--fill);border:1px solid var(--line);transition:background .2s,transform .2s,box-shadow .2s}
 .btn:hover{background:var(--fill2);text-decoration:none;transform:translateY(-1px)}
-.btn.primary{background:var(--mark);color:#fff;border-color:transparent;box-shadow:0 8px 24px color-mix(in srgb,var(--mark) 35%,transparent)}
-.btn.primary:hover{background:color-mix(in srgb,var(--mark) 88%,#000)}
+.btn.primary{background:var(--mark);color:var(--on-mark);border-color:transparent}
+.btn.primary:hover{background:#ffdc4d}
 .btn svg{width:17px;height:17px;flex:none}
 .btn small{font-weight:500;opacity:.75;font-size:12px}
 .req{margin-top:14px;font-size:13px;color:var(--faint)}
@@ -82,14 +72,16 @@ h1{font-size:clamp(44px,7.4vw,84px);line-height:1;letter-spacing:-.045em;font-we
 
 /* sections */
 section{padding:72px 0 8px}
-.kicker{font-size:12px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--mark)}
+/* the app's route line: a strip of road with lane dashes */
+.kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--soft)}
+.kicker::before{content:"";width:64px;height:12px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--mark) 0 12px,transparent 12px 20px) 8px 4px/48px 4px no-repeat #1c1c1b}
 h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.035em;line-height:1.08;margin:8px 0 12px}
 h3{font-size:18px;letter-spacing:-.015em;line-height:1.3}
 .sub{color:var(--soft);max-width:640px;font-size:17px}
 
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 .feature{padding:20px 20px 22px;border-radius:18px}
-.feature .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--mark-soft);color:var(--mark);margin-bottom:14px}
+.feature .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--mark-soft);color:var(--on-mark);margin-bottom:14px}
 .feature .ic svg{width:19px;height:19px}
 .feature p{color:var(--soft);font-size:15px;margin-top:4px}
 
@@ -99,7 +91,7 @@ h3{font-size:18px;letter-spacing:-.015em;line-height:1.3}
 ol.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:16px}
 ol.steps li{counter-increment:s;position:relative;padding-left:42px;color:var(--soft)}
 ol.steps li b{color:var(--ink)}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mark);background:var(--mark-soft)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--on-mark);background:var(--mark-soft)}
 ol.steps li strong.t{display:block;color:var(--ink);font-weight:620;margin-bottom:2px}
 
 .term{position:relative;margin:14px 0 6px;border-radius:14px;background:var(--code);color:var(--code-ink);padding:14px 54px 14px 16px;overflow-x:auto;border:1px solid rgba(255,255,255,.06)}
@@ -108,7 +100,7 @@ ol.steps li strong.t{display:block;color:var(--ink);font-weight:620;margin-botto
 .copy{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;cursor:pointer;color:#c9ced8;background:rgba(255,255,255,.08);border-radius:9px;width:34px;height:34px;display:grid;place-items:center}
 .copy:hover{background:rgba(255,255,255,.16)}
 .copy svg{width:16px;height:16px}
-.copy.done{color:#47cd89}
+.copy.done{color:#4cc38a}
 
 .note{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--fill);color:var(--soft);font-size:15px}
 .note b{color:var(--ink)}
@@ -119,7 +111,7 @@ ol.steps li strong.t{display:block;color:var(--ink);font-weight:620;margin-botto
 .dlrow img{width:44px;height:44px;border-radius:11px;flex:none}
 .dlrow .tx{flex:1;min-width:0}
 .dlrow .tx span{display:block;font-size:13px;color:var(--soft)}
-.dlrow svg{width:20px;height:20px;color:var(--mark);flex:none}
+.dlrow svg{width:20px;height:20px;color:var(--mark-ink);flex:none}
 
 .phones{display:flex;gap:14px;justify-content:center}
 .phones figure{flex:1;max-width:220px}
@@ -130,7 +122,7 @@ ol.steps li strong.t{display:block;color:var(--ink);font-weight:620;margin-botto
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .mini{padding:18px 18px 20px;border-radius:18px}
 .mini h3{display:flex;align-items:center;gap:9px;font-size:16px}
-.mini h3 span{font-size:11px;font-weight:650;letter-spacing:.04em;color:var(--mark);background:var(--mark-soft);padding:2px 8px;border-radius:99px}
+.mini h3 span{font-size:11px;font-weight:650;letter-spacing:.04em;color:var(--on-mark);background:var(--mark-soft);padding:2px 8px;border-radius:99px}
 .mini p{color:var(--soft);font-size:15px;margin-top:6px}
 
 ul.plain{padding-left:20px;display:grid;gap:8px;color:var(--soft)}
@@ -162,8 +154,6 @@ footer a{color:var(--soft)}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div>
-
 <nav class="top glass" aria-label="Page">
   <a class="brand" href="#"><img src="img/icon.webp" alt="" width="28" height="28">Waypoint</a>
   <div class="links">
@@ -205,7 +195,7 @@ footer a{color:var(--soft)}
   <section id="features">
     <span class="kicker">What it does</span>
     <h2>Everything you need to move a phone around.</h2>
-    <p class="sub">A clean, native-feeling map with frosted panels and nothing in the way.</p>
+    <p class="sub">A black and white map, one yellow line, and nothing in the way.</p>
     <div class="features">
       <div class="feature glass">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
@@ -281,7 +271,7 @@ footer a{color:var(--soft)}
 
     <div class="two" style="margin-top:28px;align-items:center">
       <div class="phones">
-        <figure><img src="img/go-map.webp" alt="Waypoint Go map with a pink location dot and a Set location button" width="540" height="1174" loading="lazy"><figcaption>Teleport</figcaption></figure>
+        <figure><img src="img/go-map.webp" alt="Waypoint Go map with a yellow location marker and a Set location button" width="540" height="1174" loading="lazy"><figcaption>Teleport</figcaption></figure>
         <figure><img src="img/go-route.webp" alt="Waypoint Go following a route along roads" width="540" height="1174" loading="lazy"><figcaption>Routes</figcaption></figure>
         <figure><img src="img/go-setup.webp" alt="Waypoint Go setup checklist" width="540" height="1174" loading="lazy"><figcaption>Setup</figcaption></figure>
       </div>
