@@ -16,7 +16,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#101010;--ink:#ececea;--muted:#a2a29e;--rule:#2b2b29}}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip;margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
@@ -57,11 +57,13 @@ h1{margin:0;font-size:clamp(3.4rem,13vw,8rem);line-height:.88;letter-spacing:-.0
 .readout{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;font:13px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
 .readout b{font-weight:500;color:var(--ink)}
 
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* First Light */
 .sun img{filter:brightness(var(--b,1)) saturate(var(--s,1))}
 .tint{position:absolute;inset:0;pointer-events:none}
 .warm{background:linear-gradient(to top,rgba(255,110,20,.65),rgba(255,170,80,.2) 60%,rgba(255,200,120,0));mix-blend-mode:soft-light;opacity:var(--w,0)}
-.dusk{background:linear-gradient(to bottom,#0b1238,#23264f 55%,#4a2c3a);mix-blend-mode:multiply;opacity:var(--d,0)}
+.dusk{background:linear-gradient(to bottom,#14204f,#2a3a7a 60%,#5a4a78);mix-blend-mode:multiply;opacity:var(--d,0)}
+.sundisc{position:absolute;left:var(--x,80%);top:var(--y,20%);width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:var(--o,1);background:radial-gradient(circle,rgba(255,246,220,1) 0 9%,rgba(255,200,120,.75) 13%,rgba(255,150,60,.25) 32%,rgba(255,120,40,0) 62%)}
 input[type=range]{flex:1 1 200px;max-width:340px;accent-color:#e8892e;height:28px;margin:0;touch-action:manipulation}
 
 /* mash */
@@ -71,9 +73,12 @@ input[type=range]{flex:1 1 200px;max-width:340px;accent-color:#e8892e;height:28p
 .pour button:active{transform:scale(.97)}
 .pour button[aria-pressed=true]{color:var(--ink);border-color:var(--rule)}
 #sand{aspect-ratio:16/10;cursor:crosshair}
+@media (min-width:720px){.side{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:40px;align-items:start}
+  .side .head{grid-column:1/-1}.side .stage{grid-column:1;grid-row:2/5}.side .readout,.side .body{grid-column:2;margin-top:0}
+  .side .body{grid-template-columns:1fr;margin-top:14px}}
 
 /* photos */
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
+.strip{display:flex;gap:10px;margin-right:calc(-1 * (max(0px,(100vw - 1180px) / 2) + 22px));padding-right:22px;scroll-padding-left:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
 .strip::-webkit-scrollbar{display:none}
 .strip img{flex:none;height:clamp(280px,46vw,440px);width:auto;scroll-snap-align:start;border-radius:8px;background:#1b1b1b}
 .nav{display:flex;gap:4px}
@@ -127,7 +132,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
     <div class="head"><h2 id="light-h">First Light</h2><span class="kind">browser</span></div>
     <div class="stage sun" id="sunstage">
       <img src="img/first-light.webp" alt="The Golden Gate Bridge at golden hour with San Francisco across the bay" width="1200" height="630" loading="lazy">
-      <div class="tint warm"></div><div class="tint dusk"></div>
+      <div class="tint warm"></div><div class="sundisc"></div><div class="tint dusk"></div>
     </div>
     <div class="readout"><label for="sun">Sun</label><input type="range" id="sun" min="0" max="1000" value="300"><output for="sun" id="suntime"><b>6:19 PM</b> · 9° up</output></div>
     <div class="body">
@@ -140,15 +145,19 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
     <div class="head"><h2 id="wp-h">Waypoint</h2><span class="kind">Mac</span></div>
     <div class="stage" id="wpstage">
       <img src="img/waypoint.webp" alt="Waypoint on a Mac, routing a simulated iPhone location across a city map" width="1200" height="774" loading="lazy">
+      <svg class="route" viewBox="0 0 1200 774" preserveAspectRatio="none" aria-hidden="true">
+        <path id="trail" d="M465 580 L486 552 L618 353 L632 341 L678 335 L762 209 L790 222" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="pin"><circle r="17" fill="#ffd21f" fill-opacity=".25"/><circle r="9" fill="#ffd21f" stroke="#111" stroke-width="3"/></g>
+      </svg>
     </div>
-    <div class="readout"><span>iPhone at</span><b id="coords">40.73055, −73.99758</b><span id="speed">walking</span></div>
+    <div class="readout"><span>Scroll to walk it.</span><span>iPhone at</span><b id="coords">40.73055, −73.99758</b><span id="speed">walking</span></div>
     <div class="body">
       <p>A free Mac app that puts your iPhone anywhere on the map. Teleport, or follow real roads at walking, cycling or driving speed. It runs on Apple silicon Macs.</p>
       <p class="links"><a href="https://petelarper.github.io/waypoint/">Download</a><a href="https://github.com/petelarper/Waypoint">Source</a></p>
     </div>
   </section>
 
-  <section class="proj" id="go" aria-labelledby="go-h">
+  <section class="proj side" id="go" aria-labelledby="go-h">
     <div class="head"><h2 id="go-h">Waypoint Go</h2><span class="kind">iPhone</span></div>
     <div class="stage">
       <img src="img/waypoint-go.webp" alt="Waypoint Go on iPhone: a map with a yellow location marker, a route and the setup checklist" width="1200" height="750" loading="lazy">
@@ -179,7 +188,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color
   </section>
 
   <section class="proj" id="photos" aria-labelledby="ph-h">
-    <div class="head"><h2 id="ph-h">Photographs</h2><span class="kind">camera</span></div>
+    <div class="head"><h2 id="ph-h">Photographs</h2></div>
     <div class="strip" id="strip" tabindex="0" aria-label="Photographs, scroll sideways">
       <img src="img/photos/firework.webp" alt="A firework bursting white and blue against a black sky" width="480" height="640" loading="lazy">
       <img src="img/photos/ridge.webp" alt="Mesas and canyons under blue mountains far away" width="853" height="640" loading="lazy">
@@ -242,13 +251,14 @@ document.querySelectorAll('.proj').forEach(s=>io.observe(s));
   const st=document.getElementById('sunstage'),sl=document.getElementById('sun'),out=document.getElementById('suntime');
   let touched=false,queued=false;
   function apply(p){
-    const warm=Math.max(0,1-Math.abs(p-.55)/.42),dusk=clamp((p-.62)/.38,0,1);
-    st.style.setProperty('--w',warm.toFixed(3));st.style.setProperty('--d',(dusk*.85).toFixed(3));
-    st.style.setProperty('--b',(1.06-dusk*.45).toFixed(3));st.style.setProperty('--s',(1+warm*.35-dusk*.35).toFixed(3));
+    const warm=Math.max(0,1-Math.abs(p-.55)/.42),dusk=clamp((p-.64)/.36,0,1);
+    st.style.setProperty('--x',(84-p*24).toFixed(2)+'%');st.style.setProperty('--y',(14+p*70).toFixed(2)+'%');st.style.setProperty('--o',clamp((.92-p)/.2,0,1).toFixed(3));
+    st.style.setProperty('--w',warm.toFixed(3));st.style.setProperty('--d',(dusk*.7).toFixed(3));
+    st.style.setProperty('--b',(1.06-dusk*.32).toFixed(3));st.style.setProperty('--s',(1+warm*.3-dusk*.25).toFixed(3));
     const mins=17*60+40+Math.round(p*130),h=Math.floor(mins/60),m=mins%60,alt=Math.round(13-p*17);
     out.innerHTML=`<b>${h-12}:${String(m).padStart(2,'0')} PM</b> · ${alt>=0?alt+'° up':Math.abs(alt)+'° below'}`;
   }
-  function onScroll(){queued=false;if(touched)return;const p=clamp((progress(st)-.15)/.7,0,1);sl.value=Math.round(p*1000);apply(p)}
+  function onScroll(){queued=false;if(touched)return;const p=clamp((progress(st)-.22)/.56,0,1);sl.value=Math.round(p*1000);apply(p)}
   sl.addEventListener('input',()=>{touched=true;apply(sl.value/1000)});
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
@@ -257,8 +267,11 @@ document.querySelectorAll('.proj').forEach(s=>io.observe(s));
 /* Waypoint: scrolling walks the pin up the avenue */
 (()=>{
   const st=document.getElementById('wpstage'),c=document.getElementById('coords'),sp=document.getElementById('speed');
-  const a=[40.73055,-73.99758],b=[40.74844,-73.98566];let queued=false;
-  function upd(){queued=false;const p=clamp((progress(st)-.2)/.6,0,1);
+  const trail=document.getElementById('trail'),pin=document.getElementById('pin'),L=trail.getTotalLength();
+  const a=[40.72220,-74.00570],b=[40.73590,-73.99030];let queued=false;
+  trail.style.strokeDasharray=L;
+  function upd(){queued=false;const p=clamp((progress(st)-.25)/.5,0,1),q=trail.getPointAtLength(p*L);
+    trail.style.strokeDashoffset=L*(1-p);pin.setAttribute('transform',`translate(${q.x} ${q.y})`);
     c.textContent=`${(a[0]+(b[0]-a[0])*p).toFixed(5)}, −${Math.abs(a[1]+(b[1]-a[1])*p).toFixed(5)}`;
     sp.textContent=p<.34?'walking':p<.67?'cycling':'driving'}
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(upd)}},{passive:true});upd();
@@ -340,14 +353,14 @@ document.querySelectorAll('.proj').forEach(s=>io.observe(s));
 (()=>{
   const s=document.getElementById('strip'),imgs=[...s.children],num=document.getElementById('photonum'),pv=document.getElementById('prev'),nx=document.getElementById('next');
   let i=0,q=false;
-  function cur(){const x=s.scrollLeft;let k=0;imgs.forEach((im,j)=>{if(im.offsetLeft-s.offsetLeft<=x+8)k=j});
-    if(s.scrollLeft+s.clientWidth>=s.scrollWidth-4)k=imgs.length-1;return k}
+  function cur(){const l=s.getBoundingClientRect().left;let k=0,best=1e9;
+    imgs.forEach((im,j)=>{const d=Math.abs(im.getBoundingClientRect().left-l);if(d<best){best=d;k=j}});return k}
   function upd(){q=false;i=cur();num.textContent=i+1;pv.disabled=i===0;nx.disabled=i===imgs.length-1}
   s.addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
-  const go=k=>{k=clamp(k,0,imgs.length-1);s.scrollTo({left:imgs[k].offsetLeft-s.offsetLeft,behavior:reduce?'auto':'smooth'})};
+  const go=k=>{k=clamp(k,0,imgs.length-1);s.scrollBy({left:imgs[k].getBoundingClientRect().left-s.getBoundingClientRect().left,behavior:reduce?'auto':'smooth'})};
   pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));
   s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});
-  upd();
+  imgs.forEach(im=>im.addEventListener('load',upd));upd();
 })();
 </script>
 </body>
