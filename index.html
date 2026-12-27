@@ -4,108 +4,287 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grayson</title>
-<meta name="description" content="Things Grayson has made: a 3D koi pond, a golden hour simulator for photographers, a Mac app and iPhone app for changing your phone's location, a falling-sand sandbox and a photography portfolio.">
+<meta name="description" content="Things Grayson has made: a 3D koi pond, a golden hour simulator for photographers, a Mac app and iPhone app for changing your phone's location, a falling-sand sandbox and photographs.">
 <meta property="og:title" content="Grayson">
 <meta property="og:description" content="A 3D koi pond, a golden hour simulator, Waypoint for Mac and iPhone, a falling-sand sandbox and photographs.">
 <meta property="og:image" content="https://petelarper.github.io/img/koi-pond-garden.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23111'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23161616'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23e8892e'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/koi-pond-garden.webp">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#111;--muted:#595959;--rule:#e2e2e2}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#ececec;--muted:#a3a3a3;--rule:#2e2e2e}}
+:root{color-scheme:light dark;--bg:#f3f3f1;--ink:#161616;--muted:#5d5d5a;--rule:#d9d9d4;--a:var(--ink);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#101010;--ink:#ececea;--muted:#a2a29e;--rule:#2b2b29}}
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--fg)}
-body{margin:0 auto;max-width:42rem;padding:4rem 1.25rem 3rem;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
-h1{font-size:1.5rem;margin:0 0 .5rem}
-h2{font-size:1.1rem;margin:0}
-p{margin:.4rem 0}
-.muted{color:var(--muted)}
-header{margin-bottom:3.5rem}
-section{padding:2.5rem 0;border-top:1px solid var(--rule)}
-section>h2{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-section>h2 span{font-weight:400;font-size:.9rem;color:var(--muted)}
-img,canvas{display:block;width:100%;height:auto;margin:1rem 0;background:#1a1a1a}
-canvas{aspect-ratio:16/10}
-.links a+a{margin-left:1rem}
-footer{border-top:1px solid var(--rule);padding-top:1.5rem;font-size:.9rem}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+.top{padding:72px 0 56px}
+h1{margin:0;font-size:clamp(3.4rem,13vw,8rem);line-height:.88;letter-spacing:-.05em;font-weight:700}
+.intro{max-width:31rem;margin:28px 0 0;font-size:1.15rem;line-height:1.5}
+
+.layout{display:block}
+.index{display:none}
+@media (min-width:960px){
+  .layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:64px}
+  .index{display:block;position:sticky;top:40px;align-self:start;padding-top:44px}
+}
+.index ol{list-style:none;margin:0;padding:0}
+.index a{display:flex;align-items:center;gap:12px;padding:5px 0;color:var(--muted);text-decoration:none;font-size:15px}
+.index a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--rule);transition:background-color .2s ease,transform .2s ease}
+.index a:hover{color:var(--ink)}
+.index a[aria-current]{color:var(--ink)}
+.index a[aria-current]::before{background:var(--a);transform:scale(1.25)}
+
+.proj{padding:44px 0 80px;border-top:1px solid var(--rule);scroll-margin-top:8px}
+#koi{--a:#d9452c}#light{--a:#e8892e}#waypoint,#go{--a:#e9b600}#mash{--a:#c98f2e}#photos{--a:#4f78a6}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.proj h2{margin:0;font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.1;letter-spacing:-.025em;font-weight:650;display:flex;align-items:center;gap:12px}
+.proj h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--a)}
+.kind{font:13px/1 var(--mono);color:var(--muted)}
+.stage{position:relative;overflow:hidden;border-radius:8px;background:#1b1b1b;touch-action:pan-y pinch-zoom}
+.stage img,.stage canvas{display:block;width:100%;height:auto}
+.stage canvas.over{position:absolute;inset:0;height:100%}
+.body{display:grid;gap:14px 44px;margin-top:22px}
+@media (min-width:720px){.body{grid-template-columns:minmax(0,1fr) auto}}
+.body p{margin:0;max-width:37rem}
+.links{display:flex;gap:22px;white-space:nowrap}
+.links a{padding:4px 0}
+.links a:first-child{font-weight:600}
+.readout{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px;font:13px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.readout b{font-weight:500;color:var(--ink)}
+
+/* First Light */
+.sun img{filter:brightness(var(--b,1)) saturate(var(--s,1))}
+.tint{position:absolute;inset:0;pointer-events:none}
+.warm{background:linear-gradient(to top,rgba(255,110,20,.65),rgba(255,170,80,.2) 60%,rgba(255,200,120,0));mix-blend-mode:soft-light;opacity:var(--w,0)}
+.dusk{background:linear-gradient(to bottom,#0b1238,#23264f 55%,#4a2c3a);mix-blend-mode:multiply;opacity:var(--d,0)}
+input[type=range]{flex:1 1 200px;max-width:340px;accent-color:#e8892e;height:28px;margin:0;touch-action:manipulation}
+
+/* mash */
+.pour{display:flex;gap:4px}
+.pour button{font:inherit;color:var(--muted);background:none;border:1px solid transparent;border-radius:5px;padding:6px 10px;min-height:36px;cursor:pointer;touch-action:manipulation;transition:color .15s ease,border-color .15s ease,transform .1s ease}
+.pour button:hover{color:var(--ink)}
+.pour button:active{transform:scale(.97)}
+.pour button[aria-pressed=true]{color:var(--ink);border-color:var(--rule)}
+#sand{aspect-ratio:16/10;cursor:crosshair}
+
+/* photos */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;height:clamp(280px,46vw,440px);width:auto;scroll-snap-align:start;border-radius:8px;background:#1b1b1b}
+.nav{display:flex;gap:4px}
+.nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:5px;width:40px;height:36px;cursor:pointer;touch-action:manipulation}
+.nav button:disabled{color:var(--rule);cursor:default}
+
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@supports (animation-timeline:view()) and (animation-range:0% 100%){
+  @media (prefers-reduced-motion:no-preference){
+    .stage,.strip{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes settle{from{opacity:.3;transform:translateY(36px) scale(.975)}to{opacity:1;transform:none}}
+  }
+}
 </style>
 </head>
 <body>
-<header>
+<div class="wrap">
+<header class="top">
   <h1>Grayson</h1>
-  <p>I make things for the browser, the Mac and the iPhone, and I take photographs. The code for all of it is on <a href="https://github.com/petelarper">GitHub</a>.</p>
+  <p class="intro">I make things you can play with: a garden, a sunset, a map, a box of sand, and some photographs. Most of it runs in the browser, so you can try a little of each right here.</p>
 </header>
 
+<div class="layout">
+<nav class="index" aria-label="Projects">
+  <ol>
+    <li><a href="#koi" style="--a:#d9452c">Koi pond</a></li>
+    <li><a href="#light" style="--a:#e8892e">First Light</a></li>
+    <li><a href="#waypoint" style="--a:#e9b600">Waypoint</a></li>
+    <li><a href="#go" style="--a:#e9b600">Waypoint Go</a></li>
+    <li><a href="#mash" style="--a:#c98f2e">mash</a></li>
+    <li><a href="#photos" style="--a:#4f78a6">Photographs</a></li>
+  </ol>
+</nav>
+
 <main>
-  <section>
-    <h2><a href="https://petelarper.github.io/koi-pond/">Koi pond</a> <span>browser</span></h2>
-    <img src="img/koi-pond-garden.webp" alt="A 3D Japanese garden: a koi pond with lily pads and stepping stones, a cherry tree in bloom and a tea house hung with lanterns" width="1600" height="900">
-    <p>A Japanese garden you can walk around, drawn in WebGL2 with my own shaders. You can feed the koi by hand, rake the gravel, ring the temple bell and fill a journal of moments. There's a fairy tale look and a photo real one.</p>
-    <p class="links"><a href="https://petelarper.github.io/koi-pond/">Open it</a><a href="https://github.com/petelarper/koi-pond">Source</a></p>
+  <section class="proj" id="koi" aria-labelledby="koi-h">
+    <div class="head"><h2 id="koi-h">Koi pond</h2><span class="kind">browser</span></div>
+    <div class="stage" id="pond">
+      <img src="img/koi-pond-garden.webp" alt="A 3D Japanese garden: a koi pond with lily pads and stepping stones, a cherry tree in bloom and a tea house hung with lanterns" width="1600" height="900">
+      <canvas class="over" aria-hidden="true"></canvas>
+    </div>
+    <div class="readout">Touch the water.</div>
+    <div class="body">
+      <p>A Japanese garden you can walk around, drawn in WebGL2 with my own shaders. Feed the koi by hand, rake the gravel, ring the temple bell and fill a journal of moments. There's a fairy tale look and a photo real one.</p>
+      <p class="links"><a href="https://petelarper.github.io/koi-pond/">Open the pond</a><a href="https://github.com/petelarper/koi-pond">Source</a></p>
+    </div>
   </section>
 
-  <section>
-    <h2><a href="https://petelarper.github.io/first-light/">First Light</a> <span>browser</span></h2>
-    <img src="img/first-light.webp" alt="The Golden Gate Bridge at golden hour with San Francisco across the bay" width="1200" height="630" loading="lazy">
-    <p>For planning photos at golden hour. Stand at a real viewpoint, move the sun through any day of the year and see where the light, shadow and haze fall. The Blue Ridge, San Francisco Bay, Yosemite, the Grand Canyon and the Smokies are modeled in detail, and anywhere else is built from public elevation data.</p>
-    <p class="links"><a href="https://petelarper.github.io/first-light/">Open it</a><a href="https://github.com/petelarper/first-light">Source</a></p>
+  <section class="proj" id="light" aria-labelledby="light-h">
+    <div class="head"><h2 id="light-h">First Light</h2><span class="kind">browser</span></div>
+    <div class="stage sun" id="sunstage">
+      <img src="img/first-light.webp" alt="The Golden Gate Bridge at golden hour with San Francisco across the bay" width="1200" height="630" loading="lazy">
+      <div class="tint warm"></div><div class="tint dusk"></div>
+    </div>
+    <div class="readout"><label for="sun">Sun</label><input type="range" id="sun" min="0" max="1000" value="300"><output for="sun" id="suntime"><b>6:19 PM</b> · 9° up</output></div>
+    <div class="body">
+      <p>For planning photos at golden hour. Stand at a real viewpoint, move the sun through any day of the year and see where the light, shadow and haze fall. The Blue Ridge, San Francisco Bay, Yosemite, the Grand Canyon and the Smokies are modeled in detail, and anywhere else is built from public elevation data.</p>
+      <p class="links"><a href="https://petelarper.github.io/first-light/">Chase the light</a><a href="https://github.com/petelarper/first-light">Source</a></p>
+    </div>
   </section>
 
-  <section>
-    <h2><a href="https://petelarper.github.io/waypoint/">Waypoint</a> <span>Mac</span></h2>
-    <img src="img/waypoint.webp" alt="Waypoint on a Mac, routing a simulated iPhone location across a city map" width="1200" height="774" loading="lazy">
-    <p>A free Mac app that puts your iPhone anywhere on the map. Teleport, or follow real roads at walking or driving speed.</p>
-    <p class="links"><a href="https://petelarper.github.io/waypoint/">Download</a><a href="https://github.com/petelarper/Waypoint">Source</a></p>
+  <section class="proj" id="waypoint" aria-labelledby="wp-h">
+    <div class="head"><h2 id="wp-h">Waypoint</h2><span class="kind">Mac</span></div>
+    <div class="stage" id="wpstage">
+      <img src="img/waypoint.webp" alt="Waypoint on a Mac, routing a simulated iPhone location across a city map" width="1200" height="774" loading="lazy">
+    </div>
+    <div class="readout"><span>iPhone at</span><b id="coords">40.73055, −73.99758</b><span id="speed">walking</span></div>
+    <div class="body">
+      <p>A free Mac app that puts your iPhone anywhere on the map. Teleport, or follow real roads at walking, cycling or driving speed. It runs on Apple silicon Macs.</p>
+      <p class="links"><a href="https://petelarper.github.io/waypoint/">Download</a><a href="https://github.com/petelarper/Waypoint">Source</a></p>
+    </div>
   </section>
 
-  <section>
-    <h2><a href="https://petelarper.github.io/waypoint/#iphone">Waypoint Go</a> <span>iPhone</span></h2>
-    <img src="img/waypoint-go.webp" alt="Waypoint Go on iPhone: a map with a yellow location marker, a route and the setup checklist" width="1200" height="750" loading="lazy">
-    <p>Waypoint on the iPhone itself. It changes your location with no Mac nearby, and it can renew its own install each week.</p>
-    <p class="links"><a href="https://petelarper.github.io/waypoint/#iphone">Set it up</a><a href="https://github.com/petelarper/Waypoint/tree/main/ios">Source</a></p>
+  <section class="proj" id="go" aria-labelledby="go-h">
+    <div class="head"><h2 id="go-h">Waypoint Go</h2><span class="kind">iPhone</span></div>
+    <div class="stage">
+      <img src="img/waypoint-go.webp" alt="Waypoint Go on iPhone: a map with a yellow location marker, a route and the setup checklist" width="1200" height="750" loading="lazy">
+    </div>
+    <div class="readout">iOS 17.4 or later</div>
+    <div class="body">
+      <p>Waypoint on the iPhone itself. It changes your location with no Mac nearby, and it can renew its own install each week.</p>
+      <p class="links"><a href="https://petelarper.github.io/waypoint/#iphone">Set it up</a><a href="https://github.com/petelarper/Waypoint/tree/main/ios">Source</a></p>
+    </div>
   </section>
 
-  <section>
-    <h2><a href="https://petelarper.github.io/mash/">mash</a> <span>browser</span></h2>
-    <canvas id="sand" role="img" aria-label="Sand, water and lava falling and piling up"></canvas>
-    <p>A falling-sand sandbox. Mix more than 20 elements, like lava, acid, plasma and liquid nitrogen, and see how they react. It works with a finger or a mouse.</p>
-    <p class="links"><a href="https://petelarper.github.io/mash/">Open it</a><a href="https://github.com/petelarper/mash">Source</a></p>
+  <section class="proj" id="mash" aria-labelledby="mash-h">
+    <div class="head"><h2 id="mash-h">mash</h2><span class="kind">browser</span></div>
+    <div class="stage">
+      <canvas id="sand" role="img" aria-label="A small falling-sand box: sand, water and lava pile up, and lava turns to stone where it meets water"></canvas>
+    </div>
+    <div class="readout">
+      <span>Press in the box to pour</span>
+      <span class="pour" role="group" aria-label="Element to pour">
+        <button type="button" data-el="1" aria-pressed="true">sand</button><button type="button" data-el="2" aria-pressed="false">water</button><button type="button" data-el="3" aria-pressed="false">lava</button>
+      </span>
+      <span><b id="grains">0</b> grains</span>
+    </div>
+    <div class="body">
+      <p>This box has three elements. The real one has more than 20, like acid, plasma and liquid nitrogen, and you find out how they react by mixing them. It works with a finger or a mouse.</p>
+      <p class="links"><a href="https://petelarper.github.io/mash/">Play mash</a><a href="https://github.com/petelarper/mash">Source</a></p>
+    </div>
   </section>
 
-  <section>
-    <h2><a href="https://petelarper.github.io/portfolio/">Photographs</a></h2>
-    <img src="img/portfolio.webp" alt="Blue mountain ridges with yellow wildflowers" width="560" height="630" loading="lazy" style="max-width:20rem">
-    <p>A gallery of my photos.</p>
-    <p class="links"><a href="https://petelarper.github.io/portfolio/">See them</a><a href="https://github.com/petelarper/portfolio">Source</a></p>
+  <section class="proj" id="photos" aria-labelledby="ph-h">
+    <div class="head"><h2 id="ph-h">Photographs</h2><span class="kind">camera</span></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photographs, scroll sideways">
+      <img src="img/photos/firework.webp" alt="A firework bursting white and blue against a black sky" width="480" height="640" loading="lazy">
+      <img src="img/photos/ridge.webp" alt="Mesas and canyons under blue mountains far away" width="853" height="640" loading="lazy">
+      <img src="img/photos/hummingbirds.webp" alt="Three hummingbirds at a red feeder" width="480" height="640" loading="lazy">
+      <img src="img/photos/mountain.webp" alt="Autumn trees and rooftops below a wooded hill in evening light" width="853" height="640" loading="lazy">
+      <img src="img/photos/bees.webp" alt="Bumblebees on yellow flowers" width="480" height="640" loading="lazy">
+      <img src="img/photos/valley.webp" alt="Blue ridges fading into haze, with yellow wildflowers in front" width="853" height="640" loading="lazy">
+    </div>
+    <div class="readout">
+      <span class="nav"><button type="button" id="prev" aria-label="Previous photo">←</button><button type="button" id="next" aria-label="Next photo">→</button></span>
+      <span><b id="photonum">1</b> / 6</span>
+    </div>
+    <div class="body">
+      <p>Fireworks, birds, bees and a lot of mountains. The full gallery has more.</p>
+      <p class="links"><a href="https://petelarper.github.io/portfolio/">See the gallery</a><a href="https://github.com/petelarper/portfolio">Source</a></p>
+    </div>
   </section>
 </main>
+</div>
 
-<footer class="muted">Grayson · <a href="https://github.com/petelarper">github.com/petelarper</a></footer>
+<footer><span>Grayson</span><a href="https://github.com/petelarper">github.com/petelarper</a></footer>
+</div>
 
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// tiny falling-sand sim for the mash card
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const progress=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return clamp((vh-r.top)/(vh+r.height),0,1)};
+
+/* index: mark the project in view */
+const links=[...document.querySelectorAll('.index a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
+  links.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id));
+  const c=links.find(a=>a.hash==='#'+e.target.id);if(c)c.setAttribute('aria-current','true');
+}},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.proj').forEach(s=>io.observe(s));
+
+/* koi pond: ripples where you touch */
 (()=>{
-  const cv=document.getElementById('sand'),ctx=cv.getContext('2d');
-  const W=160,H=100,S=1,E=0,SAND=1,WATER=2,LAVA=3,STONE=4,WALL=5;
+  const st=document.getElementById('pond'),cv=st.querySelector('canvas'),ctx=cv.getContext('2d');
+  let rings=[],raf=0,last=0,dpr=1;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);cv.width=st.clientWidth*dpr;cv.height=st.clientHeight*dpr}
+  size();addEventListener('resize',size);
+  function add(e,strong){const r=cv.getBoundingClientRect();
+    rings.push({x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr,t:performance.now(),m:strong?1:.55});
+    if(!raf)raf=requestAnimationFrame(draw)}
+  function draw(now){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    rings=rings.filter(g=>now-g.t<1600);
+    for(const g of rings){const k=(now-g.t)/1600,e=1-Math.pow(1-k,3);
+      for(let i=0;i<2;i++){const rr=(10+e*70*(1-i*.35))*dpr;
+        ctx.beginPath();ctx.ellipse(g.x,g.y,rr,rr*.42,0,0,Math.PI*2);
+        ctx.strokeStyle=`rgba(255,255,255,${(1-k)*.55*g.m*(1-i*.4)})`;ctx.lineWidth=1.4*dpr;ctx.stroke()}}
+    raf=rings.length?requestAnimationFrame(draw):0}
+  st.addEventListener('pointerdown',e=>add(e,true));
+  st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const n=performance.now();if(n-last>140){last=n;add(e,false)}});
+})();
+
+/* First Light: scroll or the slider moves the sun */
+(()=>{
+  const st=document.getElementById('sunstage'),sl=document.getElementById('sun'),out=document.getElementById('suntime');
+  let touched=false,queued=false;
+  function apply(p){
+    const warm=Math.max(0,1-Math.abs(p-.55)/.42),dusk=clamp((p-.62)/.38,0,1);
+    st.style.setProperty('--w',warm.toFixed(3));st.style.setProperty('--d',(dusk*.85).toFixed(3));
+    st.style.setProperty('--b',(1.06-dusk*.45).toFixed(3));st.style.setProperty('--s',(1+warm*.35-dusk*.35).toFixed(3));
+    const mins=17*60+40+Math.round(p*130),h=Math.floor(mins/60),m=mins%60,alt=Math.round(13-p*17);
+    out.innerHTML=`<b>${h-12}:${String(m).padStart(2,'0')} PM</b> · ${alt>=0?alt+'° up':Math.abs(alt)+'° below'}`;
+  }
+  function onScroll(){queued=false;if(touched)return;const p=clamp((progress(st)-.15)/.7,0,1);sl.value=Math.round(p*1000);apply(p)}
+  sl.addEventListener('input',()=>{touched=true;apply(sl.value/1000)});
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+})();
+
+/* Waypoint: scrolling walks the pin up the avenue */
+(()=>{
+  const st=document.getElementById('wpstage'),c=document.getElementById('coords'),sp=document.getElementById('speed');
+  const a=[40.73055,-73.99758],b=[40.74844,-73.98566];let queued=false;
+  function upd(){queued=false;const p=clamp((progress(st)-.2)/.6,0,1);
+    c.textContent=`${(a[0]+(b[0]-a[0])*p).toFixed(5)}, −${Math.abs(a[1]+(b[1]-a[1])*p).toFixed(5)}`;
+    sp.textContent=p<.34?'walking':p<.67?'cycling':'driving'}
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(upd)}},{passive:true});upd();
+})();
+
+/* mash: a small falling-sand box you can pour into */
+(()=>{
+  const cv=document.getElementById('sand'),ctx=cv.getContext('2d'),count=document.getElementById('grains');
+  const W=160,H=100,E=0,SAND=1,WATER=2,LAVA=3,STONE=4,WALL=5;
   cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;cv.style.imageRendering='pixelated';
-  let g=new Uint8Array(W*H),shade=new Uint8Array(W*H);
+  let g=new Uint8Array(W*H),shade=new Uint8Array(W*H),el=SAND,pour=null,user=false;
   const img=ctx.createImageData(W,H),px=new Uint32Array(img.data.buffer);
-  const col={0:[13,14,20],1:[229,192,123],2:[70,140,230],3:[255,107,53],4:[110,110,122],5:[40,42,54]};
+  const col={0:[17,17,19],1:[229,192,123],2:[70,140,230],3:[255,107,53],4:[112,112,120],5:[44,44,48]};
   const at=(x,y)=>x<0||x>=W||y<0||y>=H?WALL:g[y*W+x];
   const set=(x,y,v)=>{g[y*W+x]=v;shade[y*W+x]=Math.random()*40|0};
-  // ledges
   for(let x=20;x<70;x++)set(x,62,WALL);
   for(let x=95;x<145;x++)set(x,45,WALL);
   for(let x=0;x<W;x++)set(x,H-1,WALL);
   let t=0;
   function spawn(){
+    if(pour){for(let i=0;i<5;i++){const x=(pour.x+(Math.random()*6-3))|0,y=(pour.y+(Math.random()*4-2))|0;if(x>=0&&x<W&&y>=0&&y<H-1&&!at(x,y))set(x,y,el)}}
+    if(user)return;
     const s=Math.sin(t*.02);
     for(let i=0;i<3;i++){
-      const x=(44+s*18+Math.random()*6)|0; if(!at(x,0))set(x,0,SAND);
-      const w=(120+Math.cos(t*.017)*16+Math.random()*6)|0; if(!at(w,0))set(w,0,WATER);
+      const x=(44+s*18+Math.random()*6)|0;if(!at(x,0))set(x,0,SAND);
+      const w=(120+Math.cos(t*.017)*16+Math.random()*6)|0;if(!at(w,0))set(w,0,WATER);
     }
     if(t%3==0){const l=(80+Math.random()*4)|0;if(!at(l,0))set(l,0,LAVA)}
     if(t%900==0&&t)for(let i=0;i<W*(H-1);i++)if(g[i]!==WALL)g[i]=E;
@@ -120,7 +299,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
         if(v===E||v===WALL||v===STONE)continue;
         const d=Math.random()<.5?1:-1;
         if(v===LAVA||v===WATER){
-          // reactions: lava + water -> stone
           const o=v===LAVA?WATER:LAVA;
           for(const[dx,dy]of[[0,1],[1,0],[-1,0],[0,-1]])if(at(x+dx,y+dy)===o){set(x,y,STONE);const j=(y+dy)*W+x+dx;g[j]=E;break}
           if(g[i]!==v)continue;
@@ -128,7 +306,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
         if(at(x,y+1)===E||(v===SAND&&at(x,y+1)===WATER)){swap(i,i+W);continue}
         if(at(x+d,y+1)===E){swap(i,i+W+d);continue}
         if(at(x-d,y+1)===E){swap(i,i+W-d);continue}
-        if((v===WATER||(v===LAVA&&Math.random()<.4))){
+        if(v===WATER||(v===LAVA&&Math.random()<.4)){
           if(at(x+d,y)===E)swap(i,i+d);else if(at(x-d,y)===E)swap(i,i-d);
         }
       }
@@ -136,17 +314,40 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     t++;
   }
   function draw(){
+    let n=0;
     for(let i=0;i<W*H;i++){
-      const c=col[g[i]],s=g[i]?shade[i]-20:0,glow=g[i]===LAVA?(Math.random()*30|0):0;
+      const v=g[i];if(v&&v!==WALL)n++;
+      const c=col[v],s=v?shade[i]-20:0,glow=v===LAVA?(Math.random()*30|0):0;
       px[i]=255<<24|Math.min(255,Math.max(0,c[2]+s))<<16|Math.min(255,Math.max(0,c[1]+s+glow*.6))<<8|Math.min(255,Math.max(0,c[0]+s+glow));
     }
-    ctx.putImageData(img,0,0);
+    ctx.putImageData(img,0,0);count.textContent=n.toLocaleString();
   }
+  function cell(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+  cv.addEventListener('pointerdown',e=>{if(!user){user=true;for(let i=0;i<W*(H-1);i++)if(g[i]!==WALL)g[i]=E}pour=cell(e);wake()});
+  cv.addEventListener('pointermove',e=>{if(pour)pour=cell(e)});
+  for(const ev of['pointerup','pointercancel','pointerleave'])cv.addEventListener(ev,()=>pour=null);
+  document.querySelectorAll('.pour button').forEach(b=>b.addEventListener('click',()=>{
+    el=+b.dataset.el;document.querySelectorAll('.pour button').forEach(o=>o.setAttribute('aria-pressed',o===b))}));
   let vis=false,raf=0;
-  function loop(){step();step();draw();raf=vis?requestAnimationFrame(loop):0}
-  if(reduce){for(let i=0;i<600;i++)step();draw();return}
-  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
-  for(let i=0;i<220;i++)step();draw();
+  function loop(){step();step();draw();raf=(vis&&(!reduce||pour||busy()))?requestAnimationFrame(loop):0}
+  let idle=0;function busy(){return ++idle<240}
+  function wake(){idle=0;if(!raf)raf=requestAnimationFrame(loop)}
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!reduce)wake()}).observe(cv);
+  for(let i=0;i<(reduce?600:220);i++)step();draw();
+})();
+
+/* photographs: a sideways strip */
+(()=>{
+  const s=document.getElementById('strip'),imgs=[...s.children],num=document.getElementById('photonum'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+  let i=0,q=false;
+  function cur(){const x=s.scrollLeft;let k=0;imgs.forEach((im,j)=>{if(im.offsetLeft-s.offsetLeft<=x+8)k=j});
+    if(s.scrollLeft+s.clientWidth>=s.scrollWidth-4)k=imgs.length-1;return k}
+  function upd(){q=false;i=cur();num.textContent=i+1;pv.disabled=i===0;nx.disabled=i===imgs.length-1}
+  s.addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
+  const go=k=>{k=clamp(k,0,imgs.length-1);s.scrollTo({left:imgs[k].offsetLeft-s.offsetLeft,behavior:reduce?'auto':'smooth'})};
+  pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));
+  s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});
+  upd();
 })();
 </script>
 </body>
