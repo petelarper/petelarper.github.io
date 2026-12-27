@@ -336,7 +336,7 @@ document.querySelectorAll('.proj').forEach(s=>io.observe(s));
     ctx.putImageData(img,0,0);count.textContent=n.toLocaleString();
   }
   function cell(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
-  cv.addEventListener('pointerdown',e=>{if(!user){user=true;for(let i=0;i<W*(H-1);i++)if(g[i]!==WALL)g[i]=E}pour=cell(e);wake()});
+  cv.addEventListener('pointerdown',e=>{user=true;pour=cell(e);wake()});
   cv.addEventListener('pointermove',e=>{if(pour)pour=cell(e)});
   for(const ev of['pointerup','pointercancel','pointerleave'])cv.addEventListener(ev,()=>pour=null);
   document.querySelectorAll('.pour button').forEach(b=>b.addEventListener('click',()=>{
